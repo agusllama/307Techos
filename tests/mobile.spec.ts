@@ -68,6 +68,18 @@ test.describe('Mobile Viewport (375px) — Validaciones y Reglas de Negocio', ()
     const waLink = stickyBar.locator('a');
     const href = await waLink.getAttribute('href');
     expect(href, 'El botón flotante debe tener un enlace https://wa.me/').toContain('https://wa.me/');
+
+    // Validar que window.gtag exista globalmente y despache whatsapp_click al dataLayer
+    const hasWhatsappEvent = await page.evaluate(() => {
+      if (typeof (window as unknown as { gtag?: unknown }).gtag !== 'function') return false;
+      const cta = document.querySelector<HTMLAnchorElement>('a.cta-hero-whatsapp');
+      if (!cta) return false;
+      cta.addEventListener('click', (e) => e.preventDefault(), { once: true });
+      cta.click();
+      const dl = (window as unknown as { dataLayer?: Array<IArguments | unknown[]> }).dataLayer || [];
+      return dl.some((entry) => Array.from(entry as ArrayLike<unknown>)[0] === 'event' && Array.from(entry as ArrayLike<unknown>)[1] === 'whatsapp_click');
+    });
+    expect(hasWhatsappEvent, 'El clic en CTA de WhatsApp debe registrar whatsapp_click en window.dataLayer').toBe(true);
   });
 
 });

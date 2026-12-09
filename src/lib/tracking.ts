@@ -29,6 +29,7 @@ export function trackWhatsappClick(zona: string, variante: string = 'general'): 
       variante,
       event_category: 'conversion',
       event_label: zona + ' - ' + variante,
+      transport_type: 'beacon',
     });
   }
 }
@@ -43,6 +44,6 @@ export function waClickHandler(zona: string, variante: string = 'general'): stri
     zona.replace(/'/g, "\\'") +
     "',variante:'" +
     variante.replace(/'/g, "\\'") +
-    "',event_category:'conversion'})}"
+    "',event_category:'conversion',transport_type:'beacon'})}"
   );
 }

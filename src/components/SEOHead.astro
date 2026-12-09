@@ -339,6 +339,7 @@ const jsonLdString = JSON.stringify(jsonLd);
       window.dataLayer = window.dataLayer || [];
       // eslint-disable-next-line no-inner-declarations
       function gtag(){window.dataLayer.push(arguments);}
+      window.gtag = gtag;
       gtag('js', new Date());
       gtag('config', gaMeasurementId);
     </script>
