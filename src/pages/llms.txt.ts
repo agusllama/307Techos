@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { siteUrl, whatsappNumber, formatPhone } from '../config/site';
+import { siteUrl, whatsappNumber, formatPhone, socialProfiles } from '../config/site';
 
 const regiones = [
   {
@@ -128,6 +128,9 @@ export const GET: APIRoute = async () => {
     '- Horario: Lunes a domingo, 8:00 a 22:00 hs',
     '- Moneda: ARS (Pesos argentinos)',
     '- Métodos de pago: Efectivo, transferencia bancaria, Mercado Pago',
+    `- Perfil en Google: ${socialProfiles.googleBusiness}`,
+    `- Instagram: ${socialProfiles.instagram}`,
+    `- Facebook: ${socialProfiles.facebook}`,
     '',
     '---',
     '',

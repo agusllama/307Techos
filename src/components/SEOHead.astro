@@ -8,7 +8,7 @@
  * og:image siempre es URL absoluta >= 1200x630px (requisito WhatsApp preview).
  * Cero corchetes de placeholder en JSON-LD ni en tags HTML.
  */
-import { siteUrl, businessName, whatsappNumber, gtagId } from '../config/site';
+import { siteUrl, businessName, whatsappNumber, gtagId, sameAsUrls } from '../config/site';
 
 interface CasoExitoLocal {
   modeloDetalle: string;
@@ -134,6 +134,7 @@ const jsonLd = {
       name: businessName,
       description: 'Especialistas en retapizado y reparación de techos caídos (headliner) de Peugeot 307 a domicilio. Cubrimos CABA, Gran Buenos Aires, La Plata, Costa Atlántica e Interior de Buenos Aires.',
       url: siteUrl,
+      image: siteUrl + '/images/og-default.webp',
       telephone: '+' + whatsappNumber,
       currenciesAccepted: 'ARS',
       paymentAccepted: 'Cash, Transferencia bancaria, Mercado Pago',
@@ -152,6 +153,7 @@ const jsonLd = {
         telephone: '+' + whatsappNumber,
         availableLanguage: 'Spanish',
       },
+      sameAs: sameAsUrls,
     },
     // 2. Service
     {

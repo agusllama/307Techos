@@ -31,3 +31,16 @@ export function formatPhone(num: string): string {
   }
   return `+${num}`;
 }
+
+/** Perfiles oficiales verificados para corroboracion de entidad (JSON-LD sameAs, footer y llms.txt). */
+export const socialProfiles = {
+  googleBusiness: 'https://share.google/5uv4a1O9JrCMwxgwS',
+  instagram: 'https://www.instagram.com/307techos/',
+  facebook: 'https://www.facebook.com/profile.php?id=61596941161214',
+} as const;
+
+export const sameAsUrls: string[] = [
+  socialProfiles.googleBusiness,
+  socialProfiles.instagram,
+  socialProfiles.facebook,
+];
