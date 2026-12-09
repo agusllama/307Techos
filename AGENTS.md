@@ -130,12 +130,13 @@ Si dos reglas chocan, gana la de arriba:
 
 1. `npm run build` sin errores (compilación SSG limpia).
 2. `npm run audit` (`node audit.cjs`): 0 errores y 0 warnings (valida 1 H1, títulos 50–60 chars, descripciones 140–160 chars, JSON-LD `@graph`, enlaces rotos, sin placeholders en `dist/`, consistencia de `llms.txt` y `sitemap-index.xml`).
-3. `npm test`: 100% de tests unitarios aprobados (`test-reviews.mjs`).
-4. `npm run test:mobile`: tests de Playwright a 375 px superados (sin scroll horizontal, 1 H1 y CTA flotante activo).
-5. Un solo JSON-LD válido y un solo `<h1>` por página.
-6. Sin `[COMPLETAR]` ni placeholders en `dist/`.
-7. Links de WhatsApp con texto correcto y `whatsapp_click` funcionando.
-8. Sin `client:load` nuevo fuera del primer viewport; hero con prioridad intacta.
-9. Si se tocó una zona: `barriosCobertura` ≥ 5 y contenido no duplicado.
-10. `og:image` absoluta y `sitemap-index.xml` + `robots.txt` sincronizados.
-11. Captura mobile 375 px con scroll completo si hubo cambio visual.
+3. `npm run verify:zonas` (`node verify-zonas.cjs`): 45/45 checks. **Solo si tocaste** la sección `#zonas` de la home, el bloque `.zonas-accordion` de `global.css` o `lanus.md`; requiere `npm run build` antes. Con `--migration` valida además que el cambio no se salió de la sección (guard one-shot: solo mientras el rework esté sin commitear).
+4. `npm test`: 100% de tests unitarios aprobados (`test-reviews.mjs`).
+5. `npm run test:mobile`: tests de Playwright a 375 px superados (sin scroll horizontal, 1 H1 y CTA flotante activo).
+6. Un solo JSON-LD válido y un solo `<h1>` por página.
+7. Sin `[COMPLETAR]` ni placeholders en `dist/`.
+8. Links de WhatsApp con texto correcto y `whatsapp_click` funcionando.
+9. Sin `client:load` nuevo fuera del primer viewport; hero con prioridad intacta.
+10. Si se tocó una zona: `barriosCobertura` ≥ 5 y contenido no duplicado.
+11. `og:image` absoluta y `sitemap-index.xml` + `robots.txt` sincronizados.
+12. Captura mobile 375 px con scroll completo si hubo cambio visual.

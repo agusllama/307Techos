@@ -12,7 +12,8 @@
     "astro": "astro",
     "test": "node --experimental-strip-types test-reviews.mjs",
     "test:mobile": "playwright test",
-    "audit": "node audit.cjs"
+    "audit": "node audit.cjs",
+    "verify:zonas": "node verify-zonas.cjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",

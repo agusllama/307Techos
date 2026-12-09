@@ -82,4 +82,59 @@ test.describe('Mobile Viewport (375px) — Validaciones y Reglas de Negocio', ()
     expect(hasWhatsappEvent, 'El clic en CTA de WhatsApp debe registrar whatsapp_click en window.dataLayer').toBe(true);
   });
 
+  // Techo de altura de #zonas con las 5 regiones cerradas (antes del rework: ~4991 px; medido tras el rework: ~844 px)
+  const MAX_ALTURA_ZONAS = 1100;
+
+  test('Home: #zonas es un acordeón compacto con 27 enlaces y 5 regiones cerradas', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const zonas = page.locator('#zonas');
+    const regiones = zonas.locator('details');
+
+    // SEO: los 27 enlaces de zona están en el DOM inicial aunque los acordeones estén cerrados
+    await expect(zonas.locator('details a[href^="/"]')).toHaveCount(27);
+
+    // 5 regiones, todas cerradas al cargar
+    await expect(regiones).toHaveCount(5);
+    for (let i = 0; i < 5; i++) {
+      const abierta = await regiones.nth(i).evaluate((el) => (el as HTMLDetailsElement).open);
+      expect(abierta, `La región ${i} debe iniciar cerrada`).toBe(false);
+    }
+
+    // Altura compacta
+    const box = await zonas.boundingBox();
+    expect(box, '#zonas debe existir').not.toBeNull();
+    expect(box!.height, 'Alto de #zonas con todo cerrado (px)').toBeLessThan(MAX_ALTURA_ZONAS);
+
+    // Área táctil mínima de 44 px en cada encabezado de región
+    for (let i = 0; i < 5; i++) {
+      const sBox = await regiones.nth(i).locator('summary').boundingBox();
+      expect(sBox!.height, `summary ${i} debe medir al menos 44 px`).toBeGreaterThanOrEqual(44);
+    }
+
+    await zonas.screenshot({ path: path.join(screenshotsDir, 'home-zonas-cerradas-375.png') });
+
+    // Abrir "Zona Sur y Gran La Plata" (la región más grande: 10 zonas)
+    const sur = zonas.locator('details', { hasText: 'Zona Sur y Gran La Plata' });
+    await sur.locator('summary').click();
+    await page.waitForTimeout(400);
+    expect(await sur.evaluate((el) => (el as HTMLDetailsElement).open), 'Zona Sur debe abrirse al tocar').toBe(true);
+    const linksSur = sur.locator('a[href^="/"]');
+    await expect(linksSur).toHaveCount(10);
+    for (let i = 0; i < 10; i++) {
+      const lBox = await linksSur.nth(i).boundingBox();
+      expect(lBox!.height, `enlace ${i} de Zona Sur debe medir al menos 44 px`).toBeGreaterThanOrEqual(44);
+    }
+
+    // Sin scroll horizontal con la región más grande abierta
+    const hasHorizontalScroll = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    expect(hasHorizontalScroll, 'No debe haber scroll horizontal con Zona Sur abierta').toBe(false);
+
+    await zonas.screenshot({ path: path.join(screenshotsDir, 'home-zonas-zona-sur-abierta-375.png') });
+
+    // Banner de rescate a WhatsApp conserva el enlace y el tracking
+    const banner = zonas.locator('a[href^="https://wa.me/"]');
+    await expect(banner).toHaveCount(1);
+    await expect(banner).toHaveAttribute('onclick', /.+/);
+  });
+
 });

@@ -648,53 +648,56 @@ const regiones = [
     </div>
   </section>
 
-  <!-- ZONAS DE COBERTURA (SELECTOR AL FINAL: UNICA seccion con padding-bottom extra para el CTA flotante) -->
-  <section id="zonas" class="max-w-5xl mx-auto px-4 py-12 lg:py-16 pb-24 md:pb-16">
+  <!-- ZONAS DE COBERTURA (acordeón regional nativo details/summary, 0 JS. UNICA seccion con padding-bottom extra para el CTA flotante) -->
+  <section id="zonas" aria-labelledby="zonas-heading" class="max-w-5xl mx-auto px-4 py-12 lg:py-16 pb-24 md:pb-16">
     <div class="mb-8">
-      <h2 class="text-[24px] lg:text-3xl font-black uppercase tracking-tighter leading-[1.2] text-[#111827] mb-3">
+      <p class="inline-flex items-center gap-2 mb-3 px-2.5 py-1 bg-[#FFFFFF] border border-[#E5E7EB] rounded-sm text-[11px] font-bold uppercase tracking-wider text-[#4B5563]">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#25D366]" aria-hidden="true"></span>
+        {zonas.length} zonas de cobertura · {regiones.length} regiones
+      </p>
+      <h2 id="zonas-heading" class="text-[24px] lg:text-3xl font-black uppercase tracking-tighter leading-[1.2] text-[#111827] mb-3">
         Zonas de Cobertura a Domicilio
       </h2>
       <p class="text-base text-[#4B5563] max-w-2xl leading-relaxed">
-        Seleccioná tu localidad en CABA, Gran Buenos Aires, La Plata, Costa Atlántica o Interior de la Provincia para conocer los detalles del servicio y tiempos de llegada a tu domicilio.
+        Atendemos a domicilio en CABA, Gran Buenos Aires, La Plata, la Costa Atlántica y el Interior de la provincia de Buenos Aires. Si tu localidad no figura en el listado, escribinos por WhatsApp y te confirmamos la cobertura.
       </p>
     </div>
-    <div class="space-y-10">
+
+    <div class="space-y-2">
       {regiones.map((region) => {
         const zonasRegion = region.slugs
           .map((slug) => zonas.find((z) => z.data.slug === slug))
           .filter((z): z is NonNullable<typeof z> => Boolean(z));
+        const etiqueta = region.slugs.length === 1 ? 'Corredores' : zonasRegion.length + ' zonas';
         return (
-          <div>
-            <h3 class="text-base sm:text-lg font-black uppercase tracking-tight text-[#111827] mb-4 pb-2 border-b border-[#E5E7EB] flex items-center justify-between">
-              <span>{region.nombre}</span>
-              <span class="text-xs font-normal text-[#4B5563]">{zonasRegion.length} {zonasRegion.length === 1 ? 'zona' : 'zonas'}</span>
-            </h3>
-            <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {zonasRegion.map((zona) => (
-                <a
-                  href={"/" + zona.data.slug + "/"}
-                  class="block bg-[#FFFFFF] border border-[#E5E7EB] rounded-sm p-4 hover:border-[#111827] transition-colors"
-                >
-                  <div class="flex items-start justify-between gap-2 mb-1">
-                    <h4 class="text-sm font-black uppercase tracking-tight text-[#111827]">
-                      {zona.data.nombreZona}
-                    </h4>
-                    <span class="text-[10px] font-bold text-[#4B5563] bg-[#F3F4F6] px-1.5 py-0.5 rounded-sm uppercase tracking-wide shrink-0">
-                      A Domicilio
+          <details class="zonas-accordion group bg-[#FFFFFF] border border-[#E5E7EB] rounded-sm open:border-[#111827]">
+            <summary class="flex items-center gap-3 min-h-[52px] px-3 py-2 cursor-pointer select-none rounded-sm group-open:bg-[#111827] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#25D366]">
+              <svg class="zonas-chevron shrink-0 w-4 h-4 text-[#4B5563] group-open:text-[#FFFFFF]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="aspect-ratio: 1/1;">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+              <span class="flex-1 min-w-0 text-[13px] sm:text-sm font-black uppercase tracking-tight leading-tight text-[#111827] group-open:text-[#FFFFFF]">{region.nombre}</span>
+              <span class="shrink-0 px-2 py-0.5 rounded-sm bg-[#F3F4F6] text-[11px] font-bold text-[#4B5563] group-open:bg-[#374151] group-open:text-[#FFFFFF]">{etiqueta}</span>
+            </summary>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 p-2.5 bg-[#F9FAFB] border-t border-[#E5E7EB]">
+              {zonasRegion.map((zona) => {
+                const esInterior = zona.data.slug === 'interior-buenos-aires';
+                return (
+                  <a
+                    href={"/" + zona.data.slug + "/"}
+                    class={"flex items-center justify-between gap-2 min-h-[56px] min-w-0 px-2.5 py-2 bg-[#FFFFFF] border border-[#E5E7EB] rounded-sm hover:border-[#111827] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111827] transition-colors" + (esInterior ? " col-span-full" : "")}
+                  >
+                    <span class="min-w-0 flex-1">
+                      <span class="block text-[12px] sm:text-xs font-black uppercase tracking-tight leading-tight text-[#111827]">{zona.data.nombreZona}</span>
+                      <span class="block mt-0.5 text-[11px] leading-snug text-[#4B5563] truncate">
+                        {esInterior ? 'Corredores RN 7, 8, 5, 3, 205 · RP 2, 226' : zona.data.barriosCobertura.slice(0, 3).join(', ')}
+                      </span>
                     </span>
-                  </div>
-                  <p class="text-xs text-[#4B5563] mb-3">
-                    {zona.data.slug === 'interior-buenos-aires'
-                      ? 'Todas las localidades y corredores provinciales (RN 7, 8, 5, 3, 205, RP 2, 226)'
-                      : zona.data.barriosCobertura.slice(0, 4).join(', ') + ' y alrededores'}
-                  </p>
-                  <span class="text-xs font-bold uppercase tracking-tight text-[#111827] inline-flex items-center min-h-[44px] py-1">
-                    Ver cobertura técnica
-                  </span>
-                </a>
-              ))}
+                    <span class="shrink-0 text-sm font-black text-[#15803d]" aria-hidden="true">→</span>
+                  </a>
+                );
+              })}
             </div>
-          </div>
+          </details>
         );
       })}
     </div>
