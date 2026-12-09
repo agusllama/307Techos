@@ -43,6 +43,7 @@ interface Props {
   breadcrumbs?: { name: string; url: string }[];
   article?: ArticleData;
   showHeader?: boolean;
+  trackingZone?: string;
   noindex?: boolean;
   faq?: boolean;
 }
@@ -53,7 +54,7 @@ const WA_BASE = 'https://wa.me/' + whatsappNumber;
 const isZone = Boolean(props.zona?.nombreZona);
 const zoneName = props.zona?.nombreZona;
 const isInterior = props.zona?.slug === 'interior-buenos-aires';
-const trackingZone = isZone && zoneName ? zoneName : 'general';
+const trackingZone = props.trackingZone ?? (isZone && zoneName ? zoneName : props.isHomepage ? 'home' : 'general');
 const showHeader = props.showHeader ?? (!props.isHomepage && !isZone);
 
 const headerWaUrl = WA_BASE + '?text=' + encodeURIComponent(
