@@ -7,7 +7,7 @@
  * Todos los botones de WhatsApp usan waClickHandler() de src/lib/tracking.ts.
  */
 import SEOHead from '../components/SEOHead.astro';
-import { siteUrl, whatsappNumber, businessName } from '../config/site';
+import { siteUrl, whatsappNumber, businessName, formatPhone } from '../config/site';
 import { waClickHandler } from '../lib/tracking';
 import '../styles/global.css';
 
@@ -83,19 +83,6 @@ const stickyWaUrl = WA_BASE + '?text=' + encodeURIComponent(
     : 'Hola! Consulto disponibilidad a domicilio para retapizar el techo de mi Peugeot 307. Te adjunto foto del techo:'
 );
 const stickyWaHandler = waClickHandler(trackingZone, 'sticky-bar');
-
-function formatPhone(num: string) {
-  if (num.startsWith('549221') && num.length === 13) {
-    return `+54 9 221 ${num.slice(6, 9)}-${num.slice(9)}`;
-  }
-  if (num.startsWith('54911') && num.length === 13) {
-    return `+54 9 11 ${num.slice(5, 9)}-${num.slice(9)}`;
-  }
-  if (num.length === 13) {
-    return `+${num.slice(0, 2)} 9 ${num.slice(3, 6)} ${num.slice(6, 9)}-${num.slice(9)}`;
-  }
-  return `+${num}`;
-}
 
 const displayPhone = formatPhone(whatsappNumber);
 ---

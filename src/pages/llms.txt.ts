@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { siteUrl, whatsappNumber } from '../config/site';
+import { siteUrl, whatsappNumber, formatPhone } from '../config/site';
 
 const regiones = [
   {
@@ -29,7 +29,7 @@ export const GET: APIRoute = async () => {
   const zonas = await getCollection('zonas');
   const posts = await getCollection('blog');
 
-  const displayPhone = whatsappNumber.replace(/^549(\d{3})(\d{3})(\d{4})$/, '+54 9 $1 $2-$3');
+  const displayPhone = formatPhone(whatsappNumber);
 
   const lines: string[] = [
     '# 307 Techos - Servicio Especializado en Peugeot 307',
@@ -62,12 +62,15 @@ export const GET: APIRoute = async () => {
     '',
     '---',
     '',
-    '## Especificaciones del Material',
+    '## Especificaciones del Material y Garantías',
     '',
-    '- Tipo de tela: 100% fibra de poliester automotriz (no foamizada, sin gomaespuma degradable)',
-    '- Adhesivo: Contacto de alta temperatura especifico para tapiceria vehicular',
+    '- Tipo de tela: 100% fibra de poliéster automotriz (no foamizada, sin gomaespuma degradable)',
+    '- Adhesivo: Contacto de alta temperatura específico para tapicería vehicular',
     '- Modalidad: Trabajo a domicilio o donde tengas el auto (calle, trabajo, cochera o estacionamiento)',
-    '- Duracion del servicio: menos de 2 horas',
+    '- Duración del servicio: menos de 2 horas',
+    '- Garantía: 12 meses de garantía escrita',
+    '- Pago: Sin seña (pagás recién al terminar y revisar el trabajo)',
+    '- Entrega: Uso inmediato del auto (sin tiempo extra de secado)',
     '',
     '---',
     '',
@@ -168,6 +171,15 @@ export const GET: APIRoute = async () => {
     '',
     '**¿Se tapizan modelos Sedán o SW?**',
     'No. El servicio está especializado exclusivamente en la variante Hatchback (3 y 5 puertas), tanto con techo estándar como con techo solar corredizo.',
+    '',
+    '**¿El servicio cuenta con garantía?**',
+    'Sí, cuenta con 12 meses de garantía escrita.',
+    '',
+    '**¿Hay que abonar seña? ¿Qué medios de pago aceptan?**',
+    'Sin seña (pagás recién al terminar y revisar el trabajo). Aceptamos efectivo, transferencia bancaria y Mercado Pago.',
+    '',
+    '**¿Puedo usar el auto inmediatamente después?**',
+    'Sí. Uso inmediato del auto apenas finaliza el servicio (sin tiempo extra de secado).',
   );
 
   const content = lines.join('\n');

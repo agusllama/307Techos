@@ -8,7 +8,7 @@
 export const siteUrl = 'https://307techos.com.ar';
 
 /** Numero en formato internacional E.164 sin el '+' (para wa.me y tel:) */
-export const whatsappNumber = '5492212269244';
+export const whatsappNumber = '5491164309882';
 
 export const businessName = '307 Techos - Retapizado a Domicilio Peugeot 307';
 
@@ -17,3 +17,17 @@ export const businessName = '307 Techos - Retapizado a Domicilio Peugeot 307';
  * Se puede sobreescribir en build con PUBLIC_GA_ID; por defecto usa la propiedad oficial de produccion.
  */
 export const gtagId = import.meta.env.PUBLIC_GA_ID || 'G-0RXVNSNLJF';
+
+/** Formatea numero E.164 argentino (sin '+') para visualizacion humana. */
+export function formatPhone(num: string): string {
+  if (num.startsWith('54911') && num.length === 13) {
+    return `+54 9 11 ${num.slice(5, 9)}-${num.slice(9)}`;
+  }
+  if (num.startsWith('549221') && num.length === 13) {
+    return `+54 9 221 ${num.slice(6, 9)}-${num.slice(9)}`;
+  }
+  if (num.length === 13) {
+    return `+${num.slice(0, 2)} 9 ${num.slice(3, 6)} ${num.slice(6, 9)}-${num.slice(9)}`;
+  }
+  return `+${num}`;
+}
