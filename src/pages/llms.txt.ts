@@ -125,7 +125,7 @@ export const GET: APIRoute = async () => {
     `- Sitio web: ${siteUrl}/`,
     `- WhatsApp: ${displayPhone} (https://wa.me/${whatsappNumber})`,
     '- Zona: CABA, Gran Buenos Aires (Norte, Oeste, Sur), Gran La Plata, Costa Atlántica e Interior de la Provincia de Buenos Aires',
-    '- Horario: Lunes a sábado, 8:00 a 19:00 hs',
+    '- Horario: Lunes a domingo, 8:00 a 22:00 hs',
     '- Moneda: ARS (Pesos argentinos)',
     '- Métodos de pago: Efectivo, transferencia bancaria, Mercado Pago',
     '',
